@@ -59,3 +59,68 @@ body,
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--g-border); border-radius: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Blocks ------------------------------------------------------------ */
+
+:root {
+  --g-hairline: #1d212c;
+  --g-block-hover: rgb(255 255 255 / 0.018);
+  --g-block-selected: rgb(122 162 255 / 0.07);
+  --g-danger-tint: rgb(242 119 122 / 0.06);
+}
+
+/* Each block: a hairline above, a tinted background when selected or failed,
+   and a coloured rule on the left edge that says what state it is in. */
+.g-block {
+  border-top: 1px solid var(--g-hairline);
+  box-shadow: inset 2px 0 0 transparent;
+  transition: background-color 100ms ease;
+}
+.g-block:hover { background: var(--g-block-hover); }
+.g-block[data-running] { box-shadow: inset 2px 0 0 var(--g-accent); }
+.g-block[data-failed] { background: var(--g-danger-tint); box-shadow: inset 2px 0 0 var(--g-danger); }
+.g-block[data-selected] { background: var(--g-block-selected); box-shadow: inset 2px 0 0 var(--g-accent); }
+.g-block .xterm { padding: 0; }
+.g-block .xterm-viewport { background: transparent !important; }
+
+/* A program on the alternate screen (vim, htop) takes the whole pane. */
+.g-fullscreen {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  padding: 8px 16px;
+  background: var(--g-bg);
+}
+
+/* Off-screen terminal used only to measure the grid; same padding as blocks
+   plus room for the block list's scrollbar. */
+.g-measure {
+  position: absolute;
+  inset: 0;
+  padding: 8px calc(16px + 8px) 8px 16px;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.g-scroll { scrollbar-gutter: stable; }
+
+/* The input area pinned at the bottom of the pane. */
+.g-input {
+  flex-shrink: 0;
+  border-top: 1px solid var(--g-border);
+  background: var(--g-surface);
+  padding: 10px 16px 12px;
+  user-select: text;
+}
+
+.g-spinner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--g-border);
+  border-top-color: var(--g-accent);
+  animation: g-spin 0.8s linear infinite;
+  display: inline-block;
+}
+@keyframes g-spin { to { transform: rotate(360deg); } }

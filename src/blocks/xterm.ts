@@ -1,5 +1,5 @@
 // xterm.js setup shared by every terminal view.
-import { Terminal, type ITerminalOptions } from "@xterm/xterm";
+import { Terminal, type ITerminalInitOnlyOptions, type ITerminalOptions } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { Unicode11Addon } from "@xterm/addon-unicode11";
 import { WebglAddon } from "@xterm/addon-webgl";
@@ -25,7 +25,7 @@ export function xtermThemeFromCss(): ITerminalOptions["theme"] {
 
 export function createXterm(
   host: HTMLElement,
-  opts: { webgl?: boolean } & ITerminalOptions = {},
+  opts: { webgl?: boolean } & ITerminalOptions & ITerminalInitOnlyOptions = {},
 ): XtermHandle {
   const { webgl = true, ...termOpts } = opts;
   const term = new Terminal({

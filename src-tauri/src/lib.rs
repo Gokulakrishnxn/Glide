@@ -11,6 +11,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::pty::pty_spawn,
             commands::pty::pty_write,
+            commands::pty::pty_run_command,
             commands::pty::pty_resize,
             commands::pty::pty_kill,
         ])
