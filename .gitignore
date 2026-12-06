@@ -1,0 +1,17 @@
+# Rust
+/target
+**/target
+# Node
+node_modules
+dist
+*.tsbuildinfo
+# Tauri
+src-tauri/gen/schemas
+# OS / editors
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+# Secrets — never commit
+.env
+.env.*

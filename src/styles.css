@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour in the UI comes from these CSS variables, which
+ * the theme system (src/theme) rewrites at runtime. Tailwind utilities such as
+ * `bg-surface` or `text-fg-muted` resolve to the variables through @theme.
+ */
+@theme {
+  --color-bg: var(--g-bg);
+  --color-surface: var(--g-surface);
+  --color-surface-2: var(--g-surface-2);
+  --color-border: var(--g-border);
+  --color-fg: var(--g-fg);
+  --color-fg-muted: var(--g-fg-muted);
+  --color-accent: var(--g-accent);
+  --color-success: var(--g-success);
+  --color-danger: var(--g-danger);
+  --color-warning: var(--g-warning);
+  --color-selection: var(--g-selection);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+
+:root {
+  /* Default dark tokens; overwritten by applyTheme(). */
+  --g-bg: #0d0f14;
+  --g-surface: #14171f;
+  --g-surface-2: #1b1f2a;
+  --g-border: #262b38;
+  --g-fg: #d8dee9;
+  --g-fg-muted: #7d8597;
+  --g-accent: #7aa2ff;
+  --g-success: #7fd88f;
+  --g-danger: #f2777a;
+  --g-warning: #f5c26b;
+  --g-selection: #2a3550;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--g-bg);
+  color: var(--g-fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "calt" 1, "liga" 1;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--g-border); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
