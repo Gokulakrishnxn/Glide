@@ -2,3 +2,9 @@
 //!
 //! Kept free of UI and IPC concerns so it can be unit-tested quickly with
 //! `cargo test -p glide-core`. See `docs/ARCHITECTURE.md`.
+
+pub mod events;
+pub mod pty;
+pub mod utf8;
+
+pub use events::SessionEvent;
