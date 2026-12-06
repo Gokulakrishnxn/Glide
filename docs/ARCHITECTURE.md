@@ -167,9 +167,12 @@ SQLite at `<data_dir>/glide/glide.db`:
 
 ## 6. Performance notes
 
-* Only the running block uses the WebGL renderer (browsers cap live WebGL
-  contexts at about 16). Finished blocks are drawn with the DOM renderer, and
-  their xterm instance is created only while the block is on screen; offscreen
+* Blocks use xterm's DOM renderer: they are small, and in testing the WebGL
+  renderer drew nothing in a running block. The raw-mode terminal uses WebGL.
+  A running block's terminal is as tall as the PTY, so full-screen programs
+  draw at the size they expect, and is clipped to its content; a finished
+  block shrinks to its content.
+* Planned: create a block's xterm only while it is on screen; offscreen
   blocks keep just their text.
 * Animations are CSS transitions under 120 ms and never run on the input path.
 * The editor is CodeMirror 6: it handles typing without React re-renders.
