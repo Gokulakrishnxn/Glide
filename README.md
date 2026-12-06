@@ -123,4 +123,4 @@ Early and macOS-only. Planned but not built yet: AI command help, a command pale
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
