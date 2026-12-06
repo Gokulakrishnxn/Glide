@@ -4,6 +4,7 @@
 //! `cargo test -p glide-core`. See `docs/ARCHITECTURE.md`.
 
 pub mod blocks;
+pub mod agent_usage;
 pub mod events;
 pub mod osc;
 pub mod pty;

@@ -1,6 +1,9 @@
 // The tabs, drawn in the title bar beside the window controls. "+" opens a
 // new shell in the current tab's directory.
 import { useStore } from "zustand";
+import { UsageRing } from "@/agents/UsageRing";
+import { useAgentUsage } from "@/agents/usageStore";
+import { contextPercent, usageLevel } from "@/agents/usage";
 import { runningBlock } from "@/state/session";
 import { useTabs, type Tab } from "@/state/tabs";
 
@@ -27,6 +30,8 @@ export function TabBar() {
           <path d="M8 3v10M3 8h10" />
         </svg>
       </button>
+      <div data-tauri-drag-region className="h-full min-w-4 flex-1" />
+      <UsageRing />
     </div>
   );
 }
@@ -39,6 +44,10 @@ function TabButton({ tab, index, active, closable }: { tab: Tab; index: number; 
   });
   const running = useStore(tab.session, (s) => runningBlock(s) !== null);
   const exited = useStore(tab.session, (s) => s.exited !== null);
+  const agentLevel = useAgentUsage((s) => {
+    const u = s.byTab[tab.key]?.usage;
+    return u ? usageLevel(contextPercent(u)) : null;
+  });
   const { activate, closeTab } = useTabs.getState();
 
   return (
@@ -55,7 +64,12 @@ function TabButton({ tab, index, active, closable }: { tab: Tab; index: number; 
       }`}
     >
       {running ? (
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-label="Running" />
+        <span
+          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+            agentLevel === "critical" ? "bg-danger" : agentLevel === "warn" ? "bg-warning" : "bg-accent"
+          }`}
+          aria-label={agentLevel && agentLevel !== "ok" ? "Running, agent context nearly full" : "Running"}
+        />
       ) : exited ? (
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-fg-muted/50" aria-label="Exited" />
       ) : null}

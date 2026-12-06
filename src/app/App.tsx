@@ -1,11 +1,14 @@
 import { useEffect } from "react";
 import { TerminalView } from "@/blocks/TerminalView";
+import { startAgentUsagePolling } from "@/agents/usageStore";
 import { useTabs } from "@/state/tabs";
 import { TabBar } from "./TabBar";
 
 export function App() {
   const tabs = useTabs((s) => s.tabs);
   const activeKey = useTabs((s) => s.activeKey);
+
+  useEffect(() => startAgentUsagePolling(), []);
 
   // ⌘T opens a tab; ⌘1–⌘9 switch to one (⌘9 is always the last).
   useEffect(() => {

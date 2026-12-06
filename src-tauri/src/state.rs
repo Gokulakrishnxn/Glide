@@ -5,6 +5,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 
 use glide_core::blocks::BlockTracker;
+use glide_core::agent_usage::{Agent, UsageReader};
 use glide_core::pty::PtySession;
 
 pub type SessionId = u32;
@@ -20,6 +21,8 @@ pub struct Session {
 pub struct AppState {
     next_id: AtomicU32,
     pub sessions: Mutex<HashMap<SessionId, Session>>,
+    /// Agent session logs being followed, by tab key.
+    pub agent_readers: Mutex<HashMap<String, (Agent, UsageReader)>>,
 }
 
 impl AppState {
